@@ -1,0 +1,17 @@
+ <IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Agar koi direct file ya folder (jaise css, js, images) maujood hai toh use kholne do
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Baaki saari clean URLs ki request ko root index.php par bhej do
+    RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+</IfModule>
+
+# Security: Important configuration files ko block karna
+<FilesMatch "^(composer\.json|\.env)">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
